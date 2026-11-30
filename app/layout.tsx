@@ -16,7 +16,7 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
-const defaultTitle = "The Next Brick — Claude for Customer Success";
+const defaultTitle = "The Next Brick — Practical Claude Lessons";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
