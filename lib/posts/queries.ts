@@ -257,8 +257,8 @@ export async function searchPosts(query: string): Promise<PostListItem[]> {
 
   const ftsList = ((ftsResults ?? []) as unknown as PostRow[]).map(toListItem);
 
-  // Same normalization as the search API's tag lookup: "customer support"
-  // must match the customer-support slug and the "Customer Support" name.
+  // Same normalization as the search API's tag lookup: "data privacy" must
+  // match the data-privacy slug, and the raw query is matched against names.
   // Commas/parens are stripped — they are PostgREST .or() syntax.
   const nameNeedle = query.trim().toLowerCase().replace(/[,()]/g, "");
   const slugNeedle = nameNeedle.replace(/\s+/g, "-");
