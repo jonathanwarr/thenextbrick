@@ -72,8 +72,9 @@ export default async function HomePage() {
               animationDelay: "0ms",
             }}
           >
+            <span className="font-normal">Practical</span>{" "}
             <span className="font-semibold" style={{ color: "var(--color-primary)" }}>Claude</span>{" "}
-            <span className="font-normal">for Customer Success</span>
+            <span className="font-normal">Lessons</span>
           </h1>
 
           {/* Subtitle */}
