@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Jon Warr and The Next Brick — helping customer success professionals develop AI fluency with Claude, one brick at a time.",
+    "About Jon Warr and The Next Brick — helping professionals develop real AI fluency with Claude, one brick at a time.",
   alternates: { canonical: "/about" },
 };
 
@@ -69,21 +69,23 @@ export default function AboutPage() {
               }}
             >
               <p>
-                I&apos;m <span style={{ color: "var(--color-primary)" }}>Jon</span>, and I have a
-                goal to help customer success professionals develop AI fluency with Claude.
+                I&apos;m <span style={{ color: "var(--color-primary)" }}>Jon</span>, and my goal is
+                to help professionals develop real AI fluency, using Claude as the place to learn
+                it.
               </p>
               <p>
-                A little over 10 years ago I shifted my career goals to work in B2B SaaS and
-                I&apos;ve spent the entirety of that time working in the customer success function.
-                Over my career I&apos;ve had the opportunity to see amazing shifts in technology and
-                have felt the impact they&apos;ve had on the evolution of customer success.
+                A little over 10 years ago I shifted my career into B2B SaaS, and I&apos;ve spent
+                that time in customer success, the function responsible for making sure people
+                actually get value from the technology they adopt. Over my career I&apos;ve had the
+                opportunity to see amazing shifts in technology, and I&apos;ve seen firsthand how
+                each one changed the way people work.
               </p>
               <p>
                 Today, we&apos;re working within arguably the most impactful technological
-                advancement in history. AI is not only shaping the customer&apos;s experience,
-                it&apos;s increasing the expected value they receive from products and services. At
-                the same time, it&apos;s also advancing and changing at speeds that make it feel
-                impossible to keep up.
+                advancement in history. AI is reshaping how work gets done in every function, and
+                it&apos;s raising the bar for what people and teams are expected to deliver. At the
+                same time, it&apos;s advancing and changing at speeds that make it feel impossible
+                to keep up.
               </p>
               <p>
                 Don&apos;t worry. I&apos;m here to tell you to take a breath and tune out all of
@@ -95,14 +97,14 @@ export default function AboutPage() {
               </p>
               <p>
                 I&apos;ve spent over 3,000 hours working with Claude as my operating system over
-                the past years. I&apos;ve built, shipped and scaled products like Vetpras, coached
-                professionals across different business functions and consulted organizations on
-                technology adoption and readiness.
+                the past three years. I&apos;ve built, shipped and scaled products like Vetpras,
+                coached professionals across different business functions and consulted
+                organizations on technology adoption and readiness.
               </p>
               <p>
-                The articles, essays and playbooks that you&apos;ll find on this website are all
-                built on the foundation of my decade of experience in customer success and
-                dedicated work with AI over the past 3 years.
+                The articles, essays and playbooks you&apos;ll find here are built on a decade of
+                helping people adopt new technology, and three years of dedicated, hands-on work
+                with AI.
               </p>
             </div>
 
