@@ -7,7 +7,16 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // Auth-gated and transactional surfaces — keep out of the index.
-      disallow: ["/admin", "/login", "/auth", "/subscribe/confirm", "/subscribe/unsubscribe"],
+      // Skill downloads too: crawlers following them would inflate the
+      // download counts and fetch zips nobody asked for.
+      disallow: [
+        "/admin",
+        "/login",
+        "/auth",
+        "/subscribe/confirm",
+        "/subscribe/unsubscribe",
+        "/bricks/*/download",
+      ],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
     host: siteConfig.url,

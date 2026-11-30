@@ -6,6 +6,7 @@ import TagPicker, {
 } from "./TagPicker";
 import PublishedAtInput from "./PublishedAtInput";
 import SaveBar from "./SaveBar";
+import SkillFileField, { type SkillFileView } from "./SkillFileField";
 import { KNOWN_CATEGORIES } from "@/lib/posts/types";
 import { categoryLabels, type Category } from "@/components/ui/BrickCard";
 
@@ -27,12 +28,15 @@ export default function PostForm({
   values,
   availableGroups,
   availableTags,
+  skillFile = null,
   saved,
   error,
 }: {
   values: PostFormValues;
   availableGroups: AvailableGroup[];
   availableTags: AvailableTag[];
+  /** The attached skill zip, for Skills posts. */
+  skillFile?: SkillFileView | null;
   saved?: boolean;
   error?: string;
 }) {
@@ -159,7 +163,7 @@ export default function PostForm({
         </Field>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Field label="Type" hint="Articles provide foundational knowledge · Playbooks provide practical application · Essays provide strategic thinking.">
+          <Field label="Type" hint="Articles provide foundational knowledge · Playbooks provide practical application · Essays provide strategic thinking · Skills are downloadable Claude skills.">
             <select
               name="category"
               defaultValue={values.category}
@@ -184,6 +188,12 @@ export default function PostForm({
             />
           </Field>
         </div>
+
+        <SkillFileField
+          initialCategory={values.category}
+          current={skillFile}
+          downloadHref={values.id && skillFile ? `/bricks/${values.slug}/download` : null}
+        />
 
         <SaveBar saved={saved} error={error} postId={values.id} />
       </form>

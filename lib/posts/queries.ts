@@ -7,6 +7,7 @@ import {
   type PostDetail,
 } from "./types";
 import type { TagFilterGroup, TagFilterTag } from "@/components/ui/TagFilter";
+import type { Category } from "@/components/ui/BrickCard";
 
 type PostRow = {
   id: string;
@@ -104,6 +105,7 @@ const PUBLISHED_DETAIL_SELECT = `
 export async function listPublishedPosts(options: {
   limit?: number;
   tags?: string[];
+  category?: Category;
   order?: "newest" | "oldest";
 } = {}): Promise<PostListItem[]> {
   const supabase = await createClient();
@@ -112,6 +114,8 @@ export async function listPublishedPosts(options: {
     .select(PUBLISHED_LIST_SELECT)
     .eq("status", "published")
     .order("published_at", { ascending: options.order === "oldest" });
+
+  if (options.category) query = query.eq("category", options.category);
 
   const tagSlugs = (options.tags ?? []).filter(Boolean);
   if (tagSlugs.length > 0) {
@@ -289,9 +293,9 @@ export async function searchPosts(query: string): Promise<PostListItem[]> {
     }
   }
 
-  // Type-aware search: "articles", "playbooks", "essays" (or any ≥3-char
-  // prefix like "playbook") match the posts.category Type field directly, so
-  // content types stay findable without a Content tag group.
+  // Type-aware search: "articles", "playbooks", "essays", "skills" (or any
+  // ≥3-char prefix like "playbook" or "skill") match the posts.category Type
+  // field directly, so content types stay findable without a Content tag group.
   const normalized = query.trim().toLowerCase();
   const categoryMatches =
     normalized.length >= 3

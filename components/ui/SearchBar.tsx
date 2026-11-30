@@ -11,7 +11,7 @@ interface SearchBarProps {
   size?: "hero" | "page";
 }
 
-type Category = "articles" | "playbooks" | "essays";
+type Category = "articles" | "playbooks" | "essays" | "skills";
 
 type ArticleResult = {
   slug: string;
@@ -71,6 +71,13 @@ function PlaybooksIcon() {
     </svg>
   );
 }
+function SkillsIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" />
+    </svg>
+  );
+}
 function EssaysIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -83,12 +90,14 @@ const categoryIcon: Record<Category, React.ReactNode> = {
   articles: <ArticlesIcon />,
   playbooks: <PlaybooksIcon />,
   essays: <EssaysIcon />,
+  skills: <SkillsIcon />,
 };
 
 const categoryLabel: Record<Category, string> = {
   articles: "Articles",
   playbooks: "Playbooks",
   essays: "Essays",
+  skills: "Skills",
 };
 
 const EMPTY: SearchResults = { tags: [], articles: [], total: 0 };

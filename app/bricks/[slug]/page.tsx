@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import ArticleView from "@/components/ui/ArticleView";
 import { categoryLabels } from "@/components/ui/BrickCard";
 import { getPostBySlug } from "@/lib/posts/queries";
+import { createClient } from "@/lib/supabase/server";
+import { getSkillFile } from "@/lib/skills/store";
 import { siteConfig, absoluteUrl, jsonLdString } from "@/lib/site";
 
 type PostParams = Promise<{ slug: string }>;
@@ -51,6 +53,10 @@ export default async function PostPage({ params }: { params: PostParams }) {
 
   const url = `/bricks/${slug}`;
 
+  // Anon client: RLS only returns the file for a published post.
+  const skillFile =
+    post.category === "skills" ? await getSkillFile(await createClient(), post.id) : null;
+
   const blogPostingLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -82,7 +88,7 @@ export default async function PostPage({ params }: { params: PostParams }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(blogPostingLd) }}
       />
-      <ArticleView post={post} />
+      <ArticleView post={post} skillFile={skillFile} />
     </>
   );
 }
