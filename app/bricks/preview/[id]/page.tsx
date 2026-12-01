@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleView from "@/components/ui/ArticleView";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { getPostForPreview } from "@/lib/posts/queries";
+import { getSkillFile } from "@/lib/skills/store";
 
 export const metadata: Metadata = { title: "Preview", robots: { index: false } };
 
@@ -34,6 +35,8 @@ export default async function PostPreviewPage({ params }: { params: PreviewParam
   const result = await getPostForPreview(id);
   if (!result) notFound();
   const { post, status } = result;
+  const skillFile =
+    post.category === "skills" ? await getSkillFile(createServiceClient(), post.id) : null;
 
   return (
     <>
@@ -56,7 +59,7 @@ export default async function PostPreviewPage({ params }: { params: PreviewParam
           Back to editor
         </Link>
       </div>
-      <ArticleView post={post} screenshotPlaceholders />
+      <ArticleView post={post} screenshotPlaceholders skillFile={skillFile} />
     </>
   );
 }

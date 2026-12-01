@@ -23,6 +23,7 @@ export const KNOWN_CATEGORIES: readonly Category[] = [
   "articles",
   "playbooks",
   "essays",
+  "skills",
 ];
 
 /**

@@ -2,8 +2,17 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin/auth";
 import { normalizeCategory } from "@/lib/posts/types";
+import type { SkillSummary } from "@/lib/skills/inspect";
+import {
+  getSkillFile,
+  inspectStoredSkill,
+  isSkillUploadPath,
+  removeSkillObject,
+  saveSkillFile,
+} from "@/lib/skills/store";
 
 function slugify(input: string): string {
   return input
@@ -12,21 +21,6 @@ function slugify(input: string): string {
     .replace(/[^\w\s-]/g, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-");
-}
-
-async function requireAdmin() {
-  const authClient = await createClient();
-  const {
-    data: { user },
-  } = await authClient.auth.getUser();
-  if (!user) redirect("/login");
-  const { data: profile } = await authClient
-    .from("profiles")
-    .select("is_admin")
-    .eq("id", user.id)
-    .single();
-  if (!profile?.is_admin) redirect("/login?error=not-admin");
-  return { supabase: createServiceClient(), userId: user.id };
 }
 
 /**
@@ -62,6 +56,72 @@ async function syncTags(
 }
 
 type PostStatus = "draft" | "scheduled" | "published";
+
+/** Every public surface a post can appear on. */
+function revalidateListings() {
+  revalidatePath("/admin/posts");
+  revalidatePath("/bricks");
+  revalidatePath("/skills");
+  revalidatePath("/");
+}
+
+/**
+ * Validates the skill side of a save before anything is written:
+ * - a newly uploaded zip (`skill_upload_path`) is re-inspected server-side,
+ *   whatever the editor reported, since the form value is client input;
+ * - a skill can't be published or scheduled without a file, so the Library
+ *   never shows a Skill with nothing to download.
+ *
+ * Non-skill posts skip all of this; an attached file is kept (not shown)
+ * in case the type is switched back.
+ */
+async function resolveSkillUpload(
+  supabase: ReturnType<typeof createServiceClient>,
+  postId: string,
+  category: string,
+  status: PostStatus,
+  uploadPath: string,
+): Promise<
+  | { ok: true; upload: { path: string; skill: SkillSummary } | null }
+  | { ok: false; error: string }
+> {
+  if (category !== "skills") return { ok: true, upload: null };
+
+  if (uploadPath) {
+    if (!isSkillUploadPath(uploadPath)) {
+      return { ok: false, error: "Unknown skill upload. Choose the .zip again." };
+    }
+    const inspection = await inspectStoredSkill(supabase, uploadPath);
+    if (!inspection.ok) return { ok: false, error: `Skill file: ${inspection.error}` };
+    return { ok: true, upload: { path: uploadPath, skill: inspection.skill } };
+  }
+
+  if (status !== "draft") {
+    const existing = postId ? await getSkillFile(supabase, postId) : null;
+    if (!existing) {
+      return {
+        ok: false,
+        error: "Attach the skill's .zip before publishing or scheduling it. Drafts can be saved without one.",
+      };
+    }
+  }
+  return { ok: true, upload: null };
+}
+
+/** Attaches a validated upload and deletes the zip it replaces. */
+async function attachSkillUpload(
+  supabase: ReturnType<typeof createServiceClient>,
+  postId: string,
+  upload: { path: string; skill: SkillSummary },
+): Promise<string | null> {
+  const previous = await getSkillFile(supabase, postId);
+  const { error } = await saveSkillFile(supabase, postId, upload.path, upload.skill);
+  if (error) return `The post saved, but the skill file couldn't be attached: ${error}`;
+  if (previous && previous.storagePath !== upload.path) {
+    await removeSkillObject(supabase, previous.storagePath);
+  }
+  return null;
+}
 
 /**
  * `published_at` must arrive as an instant — an ISO string carrying `Z` or an
@@ -114,7 +174,9 @@ function resolvePublishedAt(
 
 export type SavePostOutcome =
   | { ok: true; postId: string }
-  | { ok: false; error: string };
+  // postId is set when the post row was written but a follow-up step failed,
+  // so the author lands on the saved post rather than a blank "new" form.
+  | { ok: false; error: string; postId?: string };
 
 /**
  * The one save path. Both entry points below run this and nothing else, so
@@ -139,12 +201,16 @@ async function persistPost(formData: FormData): Promise<SavePostOutcome> {
   const readTimeRaw = String(formData.get("read_time_min") ?? "").trim();
   const read_time_min = readTimeRaw ? Number(readTimeRaw) : null;
   const publishedAtRaw = String(formData.get("published_at") ?? "").trim();
+  const skillUploadPath = String(formData.get("skill_upload_path") ?? "").trim();
 
   if (!title) return { ok: false, error: "Title is required." };
 
   const publishedAtResult = resolvePublishedAt(status, publishedAtRaw);
   if (!publishedAtResult.ok) return { ok: false, error: publishedAtResult.error };
   const published_at = publishedAtResult.value;
+
+  const skillResult = await resolveSkillUpload(supabase, id, category, status, skillUploadPath);
+  if (!skillResult.ok) return { ok: false, error: skillResult.error };
 
   if (id) {
     const { error } = await supabase
@@ -163,11 +229,13 @@ async function persistPost(formData: FormData): Promise<SavePostOutcome> {
       .eq("id", id);
     if (error) return { ok: false, error: error.message };
     await syncTags(supabase, id, tagSlugs);
-    revalidatePath("/admin/posts");
+    const attachError = skillResult.upload
+      ? await attachSkillUpload(supabase, id, skillResult.upload)
+      : null;
+    revalidateListings();
     revalidatePath(`/admin/posts/${id}`);
     revalidatePath(`/bricks/${slug}`);
-    revalidatePath("/bricks");
-    revalidatePath("/");
+    if (attachError) return { ok: false, error: attachError, postId: id };
     return { ok: true, postId: id };
   }
 
@@ -192,9 +260,11 @@ async function persistPost(formData: FormData): Promise<SavePostOutcome> {
     return { ok: false, error: error?.message ?? "The post could not be created." };
   }
   await syncTags(supabase, data.id, tagSlugs);
-  revalidatePath("/admin/posts");
-  revalidatePath("/bricks");
-  revalidatePath("/");
+  const attachError = skillResult.upload
+    ? await attachSkillUpload(supabase, data.id, skillResult.upload)
+    : null;
+  revalidateListings();
+  if (attachError) return { ok: false, error: attachError, postId: data.id };
   return { ok: true, postId: data.id };
 }
 
@@ -203,7 +273,7 @@ export async function savePost(formData: FormData) {
   const outcome = await persistPost(formData);
 
   if (!outcome.ok) {
-    const id = String(formData.get("id") ?? "");
+    const id = outcome.postId ?? String(formData.get("id") ?? "");
     const target = id ? `/admin/posts/${id}` : "/admin/posts/new";
     redirect(`${target}?error=${encodeURIComponent(outcome.error)}`);
   }
@@ -240,18 +310,17 @@ export async function setFeatured(formData: FormData) {
     await supabase.from("posts").update({ featured: false }).eq("id", id);
   }
 
-  revalidatePath("/admin/posts");
-  revalidatePath("/bricks");
-  revalidatePath("/");
+  revalidateListings();
 }
 
 export async function deletePost(formData: FormData) {
   const { supabase } = await requireAdmin();
   const id = String(formData.get("id") ?? "");
   if (!id) return;
-  await supabase.from("posts").delete().eq("id", id);
-  revalidatePath("/admin/posts");
-  revalidatePath("/bricks");
-  revalidatePath("/");
+  // The skill_files row cascades with the post; the zip in storage does not.
+  const skillFile = await getSkillFile(supabase, id);
+  const { error } = await supabase.from("posts").delete().eq("id", id);
+  if (!error && skillFile) await removeSkillObject(supabase, skillFile.storagePath);
+  revalidateListings();
   redirect("/admin/posts");
 }

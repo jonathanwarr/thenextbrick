@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export type Category = "articles" | "playbooks" | "essays";
+export type Category = "articles" | "playbooks" | "essays" | "skills";
 
 export interface BrickCardProps {
   title: string;
@@ -18,12 +18,14 @@ export const categoryColors: Record<Category, string> = {
   articles: "var(--color-primary)",
   playbooks: "var(--color-secondary)",
   essays: "var(--color-primary)",
+  skills: "var(--color-accent)",
 };
 
 export const categoryLabels: Record<Category, string> = {
   articles: "Articles",
   playbooks: "Playbooks",
   essays: "Essays",
+  skills: "Skills",
 };
 
 export function CategoryIcon({ category, size = 10 }: { category: Category; size?: number }) {
@@ -31,6 +33,16 @@ export function CategoryIcon({ category, size = 10 }: { category: Category; size
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+      </svg>
+    );
+  }
+  if (category === "skills") {
+    // A package: a skill ships as a downloadable bundle.
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+        <line x1="12" y1="22.08" x2="12" y2="12" />
       </svg>
     );
   }

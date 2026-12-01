@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const links = [
   { label: "Library", href: "/bricks" },
+  { label: "Skills", href: "/skills" },
   { label: "About", href: "/about" },
   { label: "Let's Connect", href: "/connect" },
 ];
@@ -20,8 +21,10 @@ export default function Footer() {
       className="border-t"
       style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg)" }}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
-        <span className="text-xs" style={{ color: "var(--color-text-muted)" }}>
+      {/* Stacks on phones: four links plus the copyright no longer fit on one
+          line at 390px. */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <span className="text-xs whitespace-nowrap" style={{ color: "var(--color-text-muted)" }}>
           © {new Date().getFullYear()} The Next Brick
         </span>
         <nav className="flex items-center gap-4 sm:gap-6">
@@ -29,7 +32,7 @@ export default function Footer() {
             <Link
               key={href}
               href={href}
-              className="text-xs py-2 transition-opacity hover:opacity-70"
+              className="text-xs py-2 whitespace-nowrap transition-opacity hover:opacity-70"
               style={{ color: "var(--color-text-muted)" }}
             >
               {label}

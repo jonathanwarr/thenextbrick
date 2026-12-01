@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ConnectCTA from "@/components/ui/ConnectCTA";
+import SkillDownload, { type SkillDownloadFile } from "@/components/ui/SkillDownload";
 import { CategoryIcon, categoryColors, categoryLabels } from "@/components/ui/BrickCard";
 import { formatFullDate } from "@/lib/posts/format";
 import type { PostDetail } from "@/lib/posts/types";
@@ -16,15 +17,21 @@ import type { PostDetail } from "@/lib/posts/types";
  * `screenshotPlaceholders` renders draft `[SCREENSHOT: …]` lines as visible
  * placeholder blocks. Preview-only: those lines are stripped before
  * publishing, so the public route must never enable this.
+ *
+ * `skillFile` is the attached zip for Skills posts; it renders the download
+ * card under The Brick.
  */
 export default function ArticleView({
   post,
   screenshotPlaceholders = false,
+  skillFile = null,
 }: {
   post: PostDetail;
   screenshotPlaceholders?: boolean;
+  skillFile?: SkillDownloadFile | null;
 }) {
   const accentColor = categoryColors[post.category];
+  const isSkill = post.category === "skills";
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -32,11 +39,11 @@ export default function ArticleView({
 
       <main className="flex-1 max-w-3xl mx-auto w-full px-6 pt-section-y pb-section-b">
         <Link
-          href="/bricks"
+          href={isSkill ? "/skills" : "/bricks"}
           className="text-sm mb-8 inline-block hover:opacity-70 transition-opacity"
           style={{ color: "var(--color-text-secondary)" }}
         >
-          ← All bricks
+          {isSkill ? "← All skills" : "← All bricks"}
         </Link>
 
         <div className="flex items-center gap-3 mb-4">
@@ -92,6 +99,20 @@ export default function ArticleView({
             >
               {post.theBrick}
             </p>
+          </div>
+        )}
+
+        {isSkill && skillFile && <SkillDownload slug={post.slug} file={skillFile} />}
+        {isSkill && !skillFile && screenshotPlaceholders && (
+          <div
+            className="rounded-xl mb-10 px-5 py-4 text-sm"
+            style={{
+              border: "2px dashed var(--color-border)",
+              backgroundColor: "var(--color-surface)",
+              color: "var(--color-text-secondary)",
+            }}
+          >
+            No skill file attached yet. The download card appears here once a .zip is saved.
           </div>
         )}
 
