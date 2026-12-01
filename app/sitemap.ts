@@ -6,7 +6,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await listPublishedPosts();
 
   const articles: MetadataRoute.Sitemap = posts.map((p) => ({
-    url: `${siteConfig.url}/bricks/${p.slug}`,
+    url: `${siteConfig.url}/articles/${p.slug}`,
     lastModified: p.updatedAt ?? p.publishedAt ?? undefined,
     changeFrequency: "monthly",
     priority: 0.7,
@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: siteConfig.url, lastModified: latest, changeFrequency: "weekly", priority: 1 },
-    { url: `${siteConfig.url}/bricks`, lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteConfig.url}/articles`, lastModified: latest, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteConfig.url}/skills`, lastModified: latestSkill, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteConfig.url}/about`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${siteConfig.url}/connect`, changeFrequency: "yearly", priority: 0.5 },

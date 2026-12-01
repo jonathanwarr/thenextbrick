@@ -21,7 +21,7 @@ export const siteConfig = {
   locale: "en_US",
 } as const;
 
-/** Absolute URL for a site-relative path (e.g. "/bricks/x" → full URL). */
+/** Absolute URL for a site-relative path (e.g. "/articles/x" → full URL). */
 export function absoluteUrl(path: string): string {
   return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
 }

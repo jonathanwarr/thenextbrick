@@ -108,7 +108,7 @@ export default function PostsTable({ posts }: { posts: AdminPostRow[] }) {
                 {post.title}
               </Link>
               <p className="text-xs truncate" style={{ color: "var(--color-text-muted)" }}>
-                /bricks/{post.slug}
+                /articles/{post.slug}
               </p>
             </div>
             <form action={setFeatured} className="shrink-0">
@@ -215,7 +215,7 @@ export default function PostsTable({ posts }: { posts: AdminPostRow[] }) {
                 {post.title}
               </Link>
               <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-                /bricks/{post.slug}
+                /articles/{post.slug}
               </p>
             </td>
             <td className="px-4 py-3">

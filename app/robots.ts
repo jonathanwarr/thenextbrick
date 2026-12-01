@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
         "/auth",
         "/subscribe/confirm",
         "/subscribe/unsubscribe",
-        "/bricks/*/download",
+        "/articles/*/download",
       ],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,

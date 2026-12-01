@@ -60,7 +60,7 @@ export default function SkillDownload({
           </span>
         </div>
         <a
-          href={`/bricks/${slug}/download`}
+          href={`/articles/${slug}/download`}
           rel="nofollow"
           className="self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-opacity hover:opacity-90"
           style={{ backgroundColor: "var(--color-primary)", color: "var(--color-dark)" }}

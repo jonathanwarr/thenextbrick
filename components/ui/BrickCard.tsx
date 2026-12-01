@@ -78,7 +78,7 @@ export default function BrickCard({
   if (featured) {
     return (
       <Link
-        href={`/bricks/${slug}`}
+        href={`/articles/${slug}`}
         className={`group flex flex-col rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${className}`}
         style={{
           backgroundColor: "var(--color-surface)",
@@ -182,7 +182,7 @@ export default function BrickCard({
   // Standard card
   return (
     <Link
-      href={`/bricks/${slug}`}
+      href={`/articles/${slug}`}
       className={`group flex flex-col rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${className}`}
       style={{
         backgroundColor: "var(--color-surface)",

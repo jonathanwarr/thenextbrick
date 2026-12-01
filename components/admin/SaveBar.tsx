@@ -174,7 +174,7 @@ export default function SaveBar({
       setPreviewSaved(true);
       rebaseline.current();
       if (tab) {
-        tab.location.href = `/bricks/preview/${outcome.postId}`;
+        tab.location.href = `/articles/preview/${outcome.postId}`;
         tab.focus();
       } else {
         setPreviewError(
