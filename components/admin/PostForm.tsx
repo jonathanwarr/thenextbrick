@@ -192,7 +192,7 @@ export default function PostForm({
         <SkillFileField
           initialCategory={values.category}
           current={skillFile}
-          downloadHref={values.id && skillFile ? `/bricks/${values.slug}/download` : null}
+          downloadHref={values.id && skillFile ? `/articles/${values.slug}/download` : null}
         />
 
         <SaveBar saved={saved} error={error} postId={values.id} />

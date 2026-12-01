@@ -20,7 +20,7 @@ export async function GET() {
 
   const items = posts
     .map((p) => {
-      const url = `${origin}/bricks/${p.slug}`;
+      const url = `${origin}/articles/${p.slug}`;
       const pubDate = p.publishedAt
         ? p.publishedAt.toUTCString()
         : new Date().toUTCString();

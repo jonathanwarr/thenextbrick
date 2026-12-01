@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: PostParams }): Prom
   if (!post) return { title: "Not found", robots: { index: false } };
 
   const description = metaDescription(post);
-  const url = `/bricks/${slug}`;
+  const url = `/articles/${slug}`;
   const published = post.publishedAt?.toISOString();
   const modified = (post.updatedAt ?? post.publishedAt)?.toISOString();
 
@@ -51,7 +51,7 @@ export default async function PostPage({ params }: { params: PostParams }) {
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
-  const url = `/bricks/${slug}`;
+  const url = `/articles/${slug}`;
 
   // Anon client: RLS only returns the file for a published post.
   const skillFile =

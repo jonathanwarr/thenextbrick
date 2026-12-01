@@ -39,7 +39,7 @@ export default function ArticleView({
 
       <main className="flex-1 max-w-3xl mx-auto w-full px-6 pt-section-y pb-section-b">
         <Link
-          href={isSkill ? "/skills" : "/bricks"}
+          href={isSkill ? "/skills" : "/articles"}
           className="text-sm mb-8 inline-block hover:opacity-70 transition-opacity"
           style={{ color: "var(--color-text-secondary)" }}
         >
@@ -134,7 +134,7 @@ export default function ArticleView({
             {post.tags.map((tag) => (
               <Link
                 key={tag}
-                href={`/bricks?tag=${tag}`}
+                href={`/articles?tag=${tag}`}
                 className="text-xs px-3 py-2 sm:py-1 rounded-full font-medium hover:opacity-80"
                 style={{
                   backgroundColor: "var(--color-surface)",

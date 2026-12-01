@@ -119,7 +119,7 @@ export default async function HomePage() {
             </span>
             <div className="h-px flex-1" style={{ backgroundColor: "var(--color-border)" }} />
             <Link
-              href="/bricks"
+              href="/articles"
               className="text-xs font-semibold shrink-0 transition-opacity hover:opacity-70"
               style={{ color: "var(--color-primary)" }}
             >

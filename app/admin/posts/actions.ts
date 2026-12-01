@@ -60,7 +60,7 @@ type PostStatus = "draft" | "scheduled" | "published";
 /** Every public surface a post can appear on. */
 function revalidateListings() {
   revalidatePath("/admin/posts");
-  revalidatePath("/bricks");
+  revalidatePath("/articles");
   revalidatePath("/skills");
   revalidatePath("/");
 }
@@ -234,7 +234,7 @@ async function persistPost(formData: FormData): Promise<SavePostOutcome> {
       : null;
     revalidateListings();
     revalidatePath(`/admin/posts/${id}`);
-    revalidatePath(`/bricks/${slug}`);
+    revalidatePath(`/articles/${slug}`);
     if (attachError) return { ok: false, error: attachError, postId: id };
     return { ok: true, postId: id };
   }

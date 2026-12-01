@@ -79,7 +79,7 @@ export default function TagFilter({
     for (const slug of next) sp.append("tag", slug);
     sp.delete("page"); // tag change resets pagination
     const qs = sp.toString();
-    router.push(qs ? `/bricks?${qs}` : "/bricks");
+    router.push(qs ? `/articles?${qs}` : "/articles");
   }
 
   function toggle(slug: string) {

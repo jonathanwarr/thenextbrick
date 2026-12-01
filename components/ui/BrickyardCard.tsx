@@ -92,7 +92,7 @@ export default function BrickyardCard({ title, date, status, tags, slug }: Brick
   if (isLinkable) {
     return (
       <Link
-        href={`/bricks/${slug}`}
+        href={`/articles/${slug}`}
         className="block transition-all duration-200 hover:-translate-y-0.5"
       >
         {card}

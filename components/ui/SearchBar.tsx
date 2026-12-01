@@ -272,11 +272,11 @@ export default function SearchBar({ initialQuery = "", size = "hero" }: SearchBa
           slug: item.data.slug,
           position: selectedIndex,
         });
-        if (item.type === "tag") router.push(`/bricks?tag=${item.data.slug}`);
-        else router.push(`/bricks/${item.data.slug}`);
+        if (item.type === "tag") router.push(`/articles?tag=${item.data.slug}`);
+        else router.push(`/articles/${item.data.slug}`);
       } else if (query.trim()) {
         trackEvent("search_submit", { query: query.trim(), results: results.total });
-        router.push(`/bricks?q=${encodeURIComponent(query)}`);
+        router.push(`/articles?q=${encodeURIComponent(query)}`);
       }
       setIsFocused(false);
       setMobileOpen(false);
@@ -309,7 +309,7 @@ export default function SearchBar({ initialQuery = "", size = "hero" }: SearchBa
       {results.tags.map((tag, i) => (
         <div key={tag.slug} ref={(el) => { itemRefs.current[i] = el; }}>
           <Link
-            href={`/bricks?tag=${tag.slug}`}
+            href={`/articles?tag=${tag.slug}`}
             onClick={() => {
               trackEvent("search_result_click", {
                 query: query.trim(),
@@ -350,7 +350,7 @@ export default function SearchBar({ initialQuery = "", size = "hero" }: SearchBa
         return (
           <div key={article.slug} ref={(el) => { itemRefs.current[globalIndex] = el; }}>
             <Link
-              href={`/bricks/${article.slug}`}
+              href={`/articles/${article.slug}`}
               onClick={() => {
                 trackEvent("search_result_click", {
                   query: query.trim(),
@@ -388,7 +388,7 @@ export default function SearchBar({ initialQuery = "", size = "hero" }: SearchBa
 
       {results.total > results.articles.length && (
         <Link
-          href={`/bricks?q=${encodeURIComponent(query)}`}
+          href={`/articles?q=${encodeURIComponent(query)}`}
           onClick={() => {
             trackEvent("search_submit", { query: query.trim(), results: results.total });
             onNavigate();

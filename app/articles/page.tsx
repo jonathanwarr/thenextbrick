@@ -10,10 +10,10 @@ import type { PostListItem } from "@/lib/posts/types";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Library",
+  title: "Articles",
   description:
     "Every brick, searchable — Articles, Playbooks, and Essays on putting Claude to work. Filter by topic or search by keyword.",
-  alternates: { canonical: "/bricks" },
+  alternates: { canonical: "/articles" },
 };
 
 const PAGE_SIZE = 11;
@@ -25,7 +25,7 @@ function FeaturedCard({ article }: { article: PostListItem }) {
 
   return (
     <Link
-      href={`/bricks/${article.slug}`}
+      href={`/articles/${article.slug}`}
       className="col-span-1 sm:col-span-2 flex flex-col sm:flex-row rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
       style={{
         backgroundColor: "var(--color-surface-raised)",
@@ -123,7 +123,7 @@ export default async function BricksPage({
     if (searchQuery) sp.set("q", searchQuery);
     if (targetPage > 1) sp.set("page", String(targetPage));
     const s = sp.toString();
-    return s ? `/bricks?${s}` : "/bricks";
+    return s ? `/articles?${s}` : "/articles";
   }
 
   return (
@@ -166,7 +166,7 @@ export default async function BricksPage({
             </p>
             <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
               {activeTags.length > 0 || searchQuery ? (
-                <Link href="/bricks" style={{ color: "var(--color-primary)" }}>
+                <Link href="/articles" style={{ color: "var(--color-primary)" }}>
                   Clear filter
                 </Link>
               ) : (

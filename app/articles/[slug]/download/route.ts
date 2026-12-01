@@ -4,7 +4,7 @@ import { viewerIsAdmin } from "@/lib/admin/auth";
 import { DOWNLOAD_URL_TTL_SECONDS, SKILL_BUCKET, getSkillFile } from "@/lib/skills/store";
 
 /**
- * Stable download link for a skill: /bricks/<slug>/download.
+ * Stable download link for a skill: /articles/<slug>/download.
  *
  * The zips live in a private bucket, so this is the only way to one. It
  * records the download in site_events, then redirects to a signed URL that
@@ -52,7 +52,7 @@ export async function GET(
     const { error: eventError } = await supabase.from("site_events").insert({
       event_type: "skill_download",
       payload: { slug, skill: file.skillName, version: file.version },
-      path: `/bricks/${slug}/download`,
+      path: `/articles/${slug}/download`,
     });
     if (eventError) console.error("skill_download event error", eventError);
   }
